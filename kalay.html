@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalay Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background-image: url("home-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 3%;
+      padding-left: 30%;
+    }
+
+    .text-content {
+      text-align: right;
+      width: 100%;
+    }
+
+    .hero h1 {
+      color: white;
+      font-size: 2.8em;
+      font-weight: 700;
+      margin-bottom: 0.5em;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .hero pre {
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9em;
+      font-weight: 300;
+      line-height: 1.65;
+      margin-bottom: 1.8em;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      text-align: right;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .button-wrapper {
+      text-align: right;
+    }
+
+    .discover-btn {
+      background: rgba(0,0,0,0.85);
+      color: white;
+      border: none;
+      padding: 13px 35px;
+      font-size: 0.85em;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      display: inline-block;
+    }
+
+    .discover-btn:hover {
+      background: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 80px 5%;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2.5em;
+      font-weight: 400;
+      margin-bottom: 0.5em;
+      color: #333;
+    }
+
+    .services-subtitle {
+      font-size: 1em;
+      color: #777;
+      margin-bottom: 3em;
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: white;
+      padding: 50px 30px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .service-card.active {
+      background: #333;
+      color: white;
+    }
+
+    .service-icon {
+      font-size: 3.5em;
+      margin-bottom: 1em;
+      color: #7a7adb;
+    }
+
+    .service-card.active .service-icon {
+      color: white;
+    }
+
+    .service-card h3 {
+      font-size: 1.3em;
+      font-weight: 600;
+      margin-bottom: 0.8em;
+      text-transform: capitalize;
+    }
+
+    .service-card p {
+      font-size: 0.95em;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    .service-card.active p {
+      color: #ddd;
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 10%;
+      background: white;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      text-align: center;
+    }
+
+    .about-image {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      margin-bottom: 2em;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: #f5f5f5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #333;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: #333;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .about-content h2 {
+      font-size: 2.5em;
+      font-weight: 400;
+      margin-bottom: 0.5em;
+      color: #333;
+    }
+
+    .about-subtitle {
+      font-size: 1em;
+      color: #777;
+      margin-bottom: 2em;
+      font-weight: 300;
+    }
+
+    .about-content p {
+      font-size: 0.95em;
+      line-height: 1.8;
+      color: #666;
+      margin-bottom: 1.5em;
+    }
+
+    /* Portfolio Section */
+    .portfolio {
+      padding: 80px 5%;
+      background: #f5f5f5;
+      text-align: center;
+    }
+
+    .portfolio h2 {
+      font-size: 2.5em;
+      font-weight: 400;
+      margin-bottom: 0.5em;
+      color: #333;
+    }
+
+    .portfolio-subtitle {
+      font-size: 1em;
+      color: #777;
+      margin-bottom: 3em;
+      font-weight: 300;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .portfolio-item {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 80px 10%;
+      background: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-form-wrapper h2 {
+      font-size: 2.5em;
+      font-weight: 400;
+      margin-bottom: 0.5em;
+      color: #333;
+    }
+
+    .contact-form-subtitle {
+      font-size: 1em;
+      color: #777;
+      margin-bottom: 2.5em;
+      font-weight: 300;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95em;
+      color: #333;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #7a7adb;
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .submit-btn {
+      background: #333;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 0.95em;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: center;
+      text-transform: capitalize;
+    }
+
+    .submit-btn:hover {
+      background: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .contact-info h2 {
+      font-size: 2em;
+      font-weight: 400;
+      margin-bottom: 1em;
+      color: #333;
+    }
+
+    .contact-info-text {
+      font-size: 0.95em;
+      line-height: 1.8;
+      color: #666;
+      margin-bottom: 2.5em;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.95em;
+      color: #666;
+    }
+
+    .contact-item i {
+      color: #7a7adb;
+      font-size: 1.2em;
+    }
+
+    /* Footer */
+    .footer {
+      background: #7a7adb;
+      padding: 40px 5%;
+      text-align: center;
+      color: white;
+    }
+
+    .footer-text {
+      font-size: 0.95em;
+      margin-bottom: 1.5em;
+      font-weight: 300;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .footer-social-link {
+      width: 45px;
+      height: 45px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #7a7adb;
+      font-size: 1.2em;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social-link:hover {
+      background: #333;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .hero {
+        justify-content: center;
+        padding-right: 5%;
+        padding-left: 5%;
+      }
+      .text-content {
+        text-align: center;
+      }
+      .hero h1 { 
+        font-size: 2.5em;
+        white-space: normal;
+      }
+      .hero pre {
+        text-align: center;
+      }
+      .button-wrapper {
+        text-align: center;
+      }
+      .services {
+        padding: 60px 5%;
+      }
+      .services h2 {
+        font-size: 2em;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .about {
+        grid-template-columns: 1fr;
+        padding: 60px 5%;
+        gap: 40px;
+      }
+      .about-content h2 {
+        font-size: 2em;
+      }
+      .portfolio {
+        padding: 60px 5%;
+      }
+      .portfolio h2 {
+        font-size: 2em;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 60px 5%;
+        gap: 50px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-wrapper h2,
+      .contact-info h2 {
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="text-content">
+      <h1>Hello, I am Kalay.</h1>
+      <pre>Praesent eleifend tristique nisl, nec finibus urna posuere nec. Quisque vel nunc 
+        eget arcu maximus facilisis non eu nisi. Aliquam ullamcorper est a nisl 
+imperdiet luctus.</pre>
+      <div class="button-wrapper">
+        <button class="discover-btn">DISCOVER MORE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2>what things i am doing...</h2>
+    <p class="services-subtitle">Lorem ipsum dolor sit amet, consectetur venenatis tincidunt.</p>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="far fa-smile"></i>
+        </div>
+        <h3>Graphic Design</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing morbi venenatis.</p>
+      </div>
+
+      <div class="service-card active">
+        <div class="service-icon">
+          <i class="fas fa-camera"></i>
+        </div>
+        <h3>Photography</h3>
+        <p>Duis sed arcu sed nunc maximus tempor. Maecenas et enim laoreet, pharetra risus vel.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="far fa-lightbulb"></i>
+        </div>
+        <h3>UI/UX design</h3>
+        <p>Sed tristique, nunc sit amet pellentesque pharetra, sapien urna.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="far fa-copy"></i>
+        </div>
+        <h3>Illustration</h3>
+        <p>Cras ut urna quis nisl luctus molestie tincidunt sed ipsum. Donec gravida laoreet erat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-image-wrapper">
+      <img src="profile-image.jpg" alt="Kalay Profile" class="about-image">
+      <div class="social-links">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+      </div>
+    </div>
+    
+    <div class="about-content">
+      <h2>a little more about Kalay</h2>
+      <p class="about-subtitle">Graphic Designer, Creative Photographer & Front-end Developer</p>
+      
+      <p>Praesent eleifend tristique nisl, nec finibus urna posuere nec. Quisque vel nunc eget arcu maximus facilisis non eu nisl. Aliquam ullamcorper est a nisl imperdiet luctus.</p>
+      
+      <p>Sed sed convallis odio. Nulla scelerisque libero efficitur diam fermentum, quis tincidunt urna placerat. Maecenas sed tortor sed nisl semper ultricies. Nulla ornare metus in massa mollis scelerisque.</p>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio">
+    <h2>Seleted Designs</h2>
+    <p class="portfolio-subtitle">Lorem ipsum dolor sit amet, consectetur venenatis tincidunt.</p>
+    
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="work-image1.jpg" alt="Portfolio Work 1">
+      </div>
+      <div class="portfolio-item">
+        <img src="work-image2.jpg" alt="Portfolio Work 2">
+      </div>
+      <div class="portfolio-item">
+        <img src="work-image3.jpg" alt="Portfolio Work 3">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <div class="contact-form-wrapper">
+      <h2>Get in touch</h2>
+      <p class="contact-form-subtitle">Lorem ipsum dolor sit amet, consectetur venenatis tincidunt.</p>
+      
+      <form class="contact-form">
+        <div class="form-row">
+          <input type="text" placeholder="Name" required>
+          <input type="email" placeholder="Email" required>
+        </div>
+        <textarea placeholder="Message" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+    
+    <div class="contact-info">
+      <h2>Contact Info</h2>
+      <p class="contact-info-text">Lorem ipsum dolor sit consectetur adipiscing morbi venenatis et tortor consectetur adipiscing lacinia tortor morbi ultricies.</p>
+      
+      <div class="contact-details">
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>456 New Street 22000, New York City, USA</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-comment"></i>
+          <span>info@company.com</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <span>010-020-0340</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">Copyright © 2017 Your Company | Design: Tooplate</p>
+    <div class="footer-socials">
+      <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="footer-social-link"><i class="fab fa-behance"></i></a>
+      <a href="#" class="footer-social-link"><i class="fab fa-github"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
